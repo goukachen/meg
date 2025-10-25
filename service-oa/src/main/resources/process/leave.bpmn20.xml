@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="leave" isExecutable="true">
+    <startEvent id="sid-5D21B083-D548-4110-A5CA-D44C5E269983"></startEvent>
+    <userTask id="sid-9B975424-1F89-4199-A71A-0FC11D7E9636" name="DM" activiti:assignee="Xi"></userTask>
+    <userTask id="sid-70A9A371-35BF-4490-85A7-A1FDAC11617E" name="GM" activiti:assignee="Mao"></userTask>
+    <userTask id="sid-117DCDD4-6EAF-43F2-860C-01A1991DF012" name="HR" activiti:assignee="Peng"></userTask>
+    <exclusiveGateway id="sid-80515933-7605-43CA-8E7D-AC85BA5577E8"></exclusiveGateway>
+    <endEvent id="sid-CD94C030-DB5D-4B64-B9AA-3C71D664AA0E"></endEvent>
+    <sequenceFlow id="sid-AA363902-E11E-43FA-9A51-53A9E9732515" sourceRef="sid-5D21B083-D548-4110-A5CA-D44C5E269983" targetRef="sid-80515933-7605-43CA-8E7D-AC85BA5577E8"></sequenceFlow>
+    <sequenceFlow id="sid-FD4623AC-E973-4B4F-891C-0C468AD4E52F" sourceRef="sid-70A9A371-35BF-4490-85A7-A1FDAC11617E" targetRef="sid-117DCDD4-6EAF-43F2-860C-01A1991DF012"></sequenceFlow>
+    <sequenceFlow id="sid-560092FE-3E23-4D1B-A126-B8A5A5F4968C" sourceRef="sid-9B975424-1F89-4199-A71A-0FC11D7E9636" targetRef="sid-117DCDD4-6EAF-43F2-860C-01A1991DF012"></sequenceFlow>
+    <sequenceFlow id="sid-244E0DE5-288F-4D3B-844D-2087667148C1" sourceRef="sid-117DCDD4-6EAF-43F2-860C-01A1991DF012" targetRef="sid-CD94C030-DB5D-4B64-B9AA-3C71D664AA0E"></sequenceFlow>
+    <sequenceFlow id="sid-081C298B-B51A-4759-AA59-3A320A7765F6" name="&gt;3days" sourceRef="sid-80515933-7605-43CA-8E7D-AC85BA5577E8" targetRef="sid-70A9A371-35BF-4490-85A7-A1FDAC11617E">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${days>3}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-561B24FF-292B-442B-8E95-BEE64F2121C8" name="&lt;=3days" sourceRef="sid-80515933-7605-43CA-8E7D-AC85BA5577E8" targetRef="sid-9B975424-1F89-4199-A71A-0FC11D7E9636">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${days<=3}]]></conditionExpression>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_leave">
+    <bpmndi:BPMNPlane bpmnElement="leave" id="BPMNPlane_leave">
+      <bpmndi:BPMNShape bpmnElement="sid-5D21B083-D548-4110-A5CA-D44C5E269983" id="BPMNShape_sid-5D21B083-D548-4110-A5CA-D44C5E269983">
+        <omgdc:Bounds height="30.0" width="30.0" x="74.99999776482586" y="89.9999986588955"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-9B975424-1F89-4199-A71A-0FC11D7E9636" id="BPMNShape_sid-9B975424-1F89-4199-A71A-0FC11D7E9636">
+        <omgdc:Bounds height="80.0" width="100.0" x="314.9999953061343" y="64.99999642372143"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-70A9A371-35BF-4490-85A7-A1FDAC11617E" id="BPMNShape_sid-70A9A371-35BF-4490-85A7-A1FDAC11617E">
+        <omgdc:Bounds height="80.0" width="100.0" x="316.9999850839381" y="194.99999709427362"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-117DCDD4-6EAF-43F2-860C-01A1991DF012" id="BPMNShape_sid-117DCDD4-6EAF-43F2-860C-01A1991DF012">
+        <omgdc:Bounds height="80.0" width="100.0" x="509.9999924004079" y="119.99999821186069"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-80515933-7605-43CA-8E7D-AC85BA5577E8" id="BPMNShape_sid-80515933-7605-43CA-8E7D-AC85BA5577E8">
+        <omgdc:Bounds height="40.0" width="40.0" x="179.99999463558208" y="84.99999739229685"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-CD94C030-DB5D-4B64-B9AA-3C71D664AA0E" id="BPMNShape_sid-CD94C030-DB5D-4B64-B9AA-3C71D664AA0E">
+        <omgdc:Bounds height="28.0" width="28.0" x="809.9999879300597" y="145.9999960362912"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-081C298B-B51A-4759-AA59-3A320A7765F6" id="BPMNEdge_sid-081C298B-B51A-4759-AA59-3A320A7765F6">
+        <omgdi:waypoint x="211.187494378106" y="113.81249764977292"></omgdi:waypoint>
+        <omgdi:waypoint x="316.9999850839381" y="196.1111060639332"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-244E0DE5-288F-4D3B-844D-2087667148C1" id="BPMNEdge_sid-244E0DE5-288F-4D3B-844D-2087667148C1">
+        <omgdi:waypoint x="609.9999924004079" y="159.99999779982102"></omgdi:waypoint>
+        <omgdi:waypoint x="809.9999879300597" y="159.99999615166232"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-FD4623AC-E973-4B4F-891C-0C468AD4E52F" id="BPMNEdge_sid-FD4623AC-E973-4B4F-891C-0C468AD4E52F">
+        <omgdi:waypoint x="416.9999850839381" y="215.56994630690954"></omgdi:waypoint>
+        <omgdi:waypoint x="509.9999924004079" y="179.43004899922477"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-AA363902-E11E-43FA-9A51-53A9E9732515" id="BPMNEdge_sid-AA363902-E11E-43FA-9A51-53A9E9732515">
+        <omgdi:waypoint x="104.99999776482586" y="104.9999984861775"></omgdi:waypoint>
+        <omgdi:waypoint x="179.99999486587276" y="104.99999762258751"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-560092FE-3E23-4D1B-A126-B8A5A5F4968C" id="BPMNEdge_sid-560092FE-3E23-4D1B-A126-B8A5A5F4968C">
+        <omgdi:waypoint x="414.9999953061343" y="119.10256119492738"></omgdi:waypoint>
+        <omgdi:waypoint x="509.9999924004079" y="145.89743344065477"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-561B24FF-292B-442B-8E95-BEE64F2121C8" id="BPMNEdge_sid-561B24FF-292B-442B-8E95-BEE64F2121C8">
+        <omgdi:waypoint x="219.55792157716866" y="105.44207045071029"></omgdi:waypoint>
+        <omgdi:waypoint x="314.9999953061343" y="105.15197240139233"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
